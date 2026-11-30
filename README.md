@@ -93,4 +93,122 @@ Unlike the CPU Union-Find implementation, GPU label propagation repeatedly proce
 
 The `main.cu` file includes the required implementation files, allowing the project to be compiled as a single translation unit.
 
+
+# Execution Flow
+
+### 1. Clone the Repository & Navigate
+
+```bash
+git clone https://github.com/Deepa-1309/GPU-Project.git
+cd GPU-Project
+```
+
+### 2. Request a GPU Node & Load CUDA
+
+```bash
+srun -w node004 --gres=gpu:1 --pty bash
+module purge
+module load cuda/11.3
+```
+
+### 3. Compile the Project
+
+```bash
+make clean
+make
+```
+
+The Makefile uses `nvcc` with C++17 to compile the CUDA implementation and generate the executable `gb`.
+
+### 4. Run the Project
+
+**Run the complete test suite:**
+
+```bash
+make test
+```
+
+**Run with a graph input:**
+
+```bash
+./gb graph.txt 0
+```
+
+Here:
+- `graph.txt` is the input graph file.
+- `0` is the source vertex for BFS.
+
+The program executes BFS and Connected Components using both CPU and GPU implementations and compares their results.
+
+### 5. Run Using Singularity (Alternative)
+
+If native CUDA compilation is unavailable, use the configured CUDA container:
+
+```bash
+singularity exec --nv /home/singularity_sif/pytorch23.02.sif bash
+```
+
+Inside the container:
+
+```bash
+cd ~/GPU-Project
+make clean
+make
+make test
+```
+
+### 6. Run & Profile Using Slurm
+
+**Submit the test job:**
+
+```bash
+sbatch testcases.sh
+```
+
+**Submit the profiling job:**
+
+```bash
+sbatch profiling.sh
+```
+
+**Monitor submitted jobs:**
+
+```bash
+squeue -u $USER
+```
+
+**View job output:**
+
+```bash
+cat logs/<JOB_ID>.out
+```
+
+**View error output:**
+
+```bash
+cat logs/<JOB_ID>.err
+```
+
+### 7. Extract Nsight Systems Statistics
+
+After a successful profiling run:
+
+```bash
+nsys stats profiles/<report_name>.nsys-rep
+```
+
+The `.nsys-rep` file can also be opened using the NVIDIA Nsight Systems GUI to inspect CUDA kernel execution, GPU activity, and performance.
+
+---
+
+**Expected Result:** BFS and Connected Components should produce matching CPU and GPU results for the tested input graphs.
+
+
+## Verified Summary (Slurm Job `16965`)
+
+- **Tests:** `8/8` graph test cases passed, with both BFS and Connected Components correctness verified against CPU results.
+- **Peak Performance (`N = 2,097,152`):** BFS CPU `174.80 ms` vs. GPU `19.88 ms` (**8.79x** speedup). Connected Components CPU `89.35 ms` vs. GPU `24.12 ms` (**3.71x** speedup).
+- **Profiling (`nsys`):** Nsight Systems capture was initiated on `node004` (Slurm Job `16962`).
+
+
 ##
