@@ -165,7 +165,7 @@ cat logs/testcases_JOBID.err
 After a successful profiling run:
 
 ```bash
-nsys stats profiles/<report_name>.nsys-rep
+nsys stats profiles/graphblas_manual.nsys-rep
 ```
 
 The `.nsys-rep` file can also be opened using the NVIDIA Nsight Systems GUI to inspect CUDA kernel execution, GPU activity, and performance.
