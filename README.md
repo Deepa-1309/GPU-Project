@@ -151,13 +151,13 @@ squeue -u $USER
 **View job output:**
 
 ```bash
-cat logs/<JOB_ID>.out
+cat logs/testcases_JOBID.out
 ```
 
 **View error output:**
 
 ```bash
-cat logs/<JOB_ID>.err
+cat logs/testcases_JOBID.err
 ```
 
 ### 5. Extract Nsight Systems Statistics
