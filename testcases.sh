@@ -34,4 +34,3 @@ echo "Finished: $(date)"
 echo "Exit status: ${status}"
 
 exit "${status}"
-EOF
