@@ -111,16 +111,7 @@ module purge
 module load cuda/11.3
 ```
 
-### 3. Compile the Project
-
-```bash
-make clean
-make
-```
-
-The Makefile uses `nvcc` with C++17 to compile the CUDA implementation and generate the executable `gb`.
-
-### 4. Run Using Singularity 
+### 3. Run Using Singularity 
 
 use the configured CUDA container:
 
@@ -137,7 +128,7 @@ make
 make test
 ```
 
-### 5. Run & Profile Using Slurm
+### 4. Run & Profile Using Slurm
 
 **Submit the test job:**
 
@@ -169,7 +160,7 @@ cat logs/<JOB_ID>.out
 cat logs/<JOB_ID>.err
 ```
 
-### 6. Extract Nsight Systems Statistics
+### 5. Extract Nsight Systems Statistics
 
 After a successful profiling run:
 
