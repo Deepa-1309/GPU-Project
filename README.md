@@ -120,7 +120,7 @@ make
 
 The Makefile uses `nvcc` with C++17 to compile the CUDA implementation and generate the executable `gb`.
 
-### 4. Run Using Singularity (Alternative)
+### 4. Run Using Singularity 
 
 use the configured CUDA container:
 
