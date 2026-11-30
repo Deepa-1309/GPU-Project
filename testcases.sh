@@ -7,7 +7,7 @@
 #SBATCH --output=logs/testcases_%j.out
 #SBATCH --error=logs/testcases_%j.err
 
-set -euo pipefail
+set -uo pipefail
 
 PROJECT_DIR="${SLURM_SUBMIT_DIR}"
 SIF="/home/singularity_sif/pytorch23.02.sif"
@@ -18,20 +18,20 @@ echo "Node   : $(hostname)"
 echo "Folder : ${PROJECT_DIR}"
 echo "Started: $(date)"
 
-if [[ ! -f "${SIF}" ]]; then
-    echo "ERROR: Singularity image not found: ${SIF}" >&2
-    exit 1
-fi
+cd "${PROJECT_DIR}"
 
+set +e
 singularity exec --nv \
     --bind "${PROJECT_DIR}:${PROJECT_DIR}" \
     --pwd "${PROJECT_DIR}" \
     "${SIF}" \
-    bash -lc 'set -euo pipefail; make clean; make; make test'
+    bash -lc 'set -euo pipefail; make clean; make; stdbuf -oL make test'
 
 status=$?
+set -e
 
 echo "Finished: $(date)"
 echo "Exit status: ${status}"
-exit "${status}"
 
+exit "${status}"
+EOF
