@@ -120,29 +120,9 @@ make
 
 The Makefile uses `nvcc` with C++17 to compile the CUDA implementation and generate the executable `gb`.
 
-### 4. Run the Project
+### 4. Run Using Singularity (Alternative)
 
-**Run the complete test suite:**
-
-```bash
-make test
-```
-
-**Run with a graph input:**
-
-```bash
-./gb graph.txt 0
-```
-
-Here:
-- `graph.txt` is the input graph file.
-- `0` is the source vertex for BFS.
-
-The program executes BFS and Connected Components using both CPU and GPU implementations and compares their results.
-
-### 5. Run Using Singularity (Alternative)
-
-If native CUDA compilation is unavailable, use the configured CUDA container:
+use the configured CUDA container:
 
 ```bash
 singularity exec --nv /home/singularity_sif/pytorch23.02.sif bash
@@ -157,7 +137,7 @@ make
 make test
 ```
 
-### 6. Run & Profile Using Slurm
+### 5. Run & Profile Using Slurm
 
 **Submit the test job:**
 
@@ -189,7 +169,7 @@ cat logs/<JOB_ID>.out
 cat logs/<JOB_ID>.err
 ```
 
-### 7. Extract Nsight Systems Statistics
+### 6. Extract Nsight Systems Statistics
 
 After a successful profiling run:
 
