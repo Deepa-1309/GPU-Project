@@ -1,0 +1,114 @@
+CUDA GraphBLAS correctness/performance run
+Job ID : 16965
+Node   : node004
+Folder : /home/s112301023-unnikrishnan/CUDA_PROJECT_FINAL_2
+Started: Fri Nov 27 06:24:12 IST 2026
+rm -f gb
+nvcc -O2 -std=c++17 -arch=sm_80 src/main.cu -o gb
+./gb
+CUDA GraphBLAS Performance Evaluation
+
+Graph structure: Random connected sparse
+Execution times are medians of 3 runs.
+
+Graph structure : Random connected sparse
+Vertices        : 1024
+Undirected edges: 5120
+BFS verification: PASS
+CC verification : PASS
+
+Algorithm                     CPU(ms)      GPU(ms)      Speedup
+BFS                            0.0178       0.2140       0.083x
+Connected Components           0.0288       0.2079       0.139x
+
+Test result: PASS
+
+Graph structure : Random connected sparse
+Vertices        : 4096
+Undirected edges: 20480
+BFS verification: PASS
+CC verification : PASS
+
+Algorithm                     CPU(ms)      GPU(ms)      Speedup
+BFS                            0.0948       0.2627       0.361x
+Connected Components           0.1167       0.2431       0.480x
+
+Test result: PASS
+
+Graph structure : Random connected sparse
+Vertices        : 16384
+Undirected edges: 81920
+BFS verification: PASS
+CC verification : PASS
+
+Algorithm                     CPU(ms)      GPU(ms)      Speedup
+BFS                            0.4351       0.3877       1.122x
+Connected Components           0.4752       0.3774       1.259x
+
+Test result: PASS
+
+Graph structure : Random connected sparse
+Vertices        : 65536
+Undirected edges: 327680
+BFS verification: PASS
+CC verification : PASS
+
+Algorithm                     CPU(ms)      GPU(ms)      Speedup
+BFS                            2.4601       0.8462       2.907x
+Connected Components           1.9748       0.9063       2.179x
+
+Test result: PASS
+
+Graph structure : Random connected sparse
+Vertices        : 262144
+Undirected edges: 1310720
+BFS verification: PASS
+CC verification : PASS
+
+Algorithm                     CPU(ms)      GPU(ms)      Speedup
+BFS                           11.8405       2.4159       4.901x
+Connected Components           8.6566       2.7732       3.122x
+
+Test result: PASS
+
+Graph structure : Random connected sparse
+Vertices        : 524288
+Undirected edges: 2621440
+BFS verification: PASS
+CC verification : PASS
+
+Algorithm                     CPU(ms)      GPU(ms)      Speedup
+BFS                           25.6604       4.6683       5.497x
+Connected Components          19.8337       5.4939       3.610x
+
+Test result: PASS
+
+Graph structure : Random connected sparse
+Vertices        : 1048576
+Undirected edges: 5242880
+BFS verification: PASS
+CC verification : PASS
+
+Algorithm                     CPU(ms)      GPU(ms)      Speedup
+BFS                           61.0547       9.4867       6.436x
+Connected Components          41.9345      11.3264       3.702x
+
+Test result: PASS
+
+Graph structure : Random connected sparse
+Vertices        : 2097152
+Undirected edges: 10485760
+BFS verification: PASS
+CC verification : PASS
+
+Algorithm                     CPU(ms)      GPU(ms)      Speedup
+BFS                          174.8029      19.8771       8.794x
+Connected Components          89.3535      24.1170       3.705x
+
+Test result: PASS
+
+Total graphs evaluated : 8
+Graphs passed          : 8
+Result                 : ALL TEST CASES PASSED
+Finished: Fri Nov 27 06:24:29 IST 2026
+Exit status: 0
